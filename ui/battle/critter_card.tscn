@@ -17,6 +17,7 @@ _critter_name = NodePath("Name")
 
 [node name="Name" type="RichTextLabel" parent="." unique_id=1219678834]
 layout_mode = 2
+mouse_filter = 1
 text = "nasme"
 fit_content = true
 autowrap_mode = 0

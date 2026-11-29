@@ -1,7 +1,10 @@
 class_name Trainer
 extends Resource
 
-@export var _name: String
+@export var name: String
+
+## Whether this trainer is a human or not.
+@export var is_human: bool
 
 @export var critters: Array[Critter]
 

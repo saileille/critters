@@ -15,6 +15,10 @@ run/main_scene="uid://crp3ncflvhpeb"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+IdManager="*uid://dqx8ixpc16ev3"
+
 [debug]
 
 gdscript/warnings/unassigned_variable_op_assign=2
@@ -49,7 +53,6 @@ window/vsync/vsync_mode=2
 [file_customization]
 
 folder_colors={
-"res://helpers/": "red",
 "res://localisation/": "orange",
 "res://resources/": "yellow",
 "res://scenes/": "green",

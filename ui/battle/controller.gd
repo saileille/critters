@@ -8,17 +8,28 @@ extends CanvasLayer
 @onready var _cards: HBoxContainer = %Cards
 
 
-func initialise(teams: Array[TrainerBattleState]) -> void:
-	_player_name.text = teams[0].trainer._name
-	_opponent_name.text = teams[1].trainer._name
+func initialise(trainers: Array[TrainerBattleState]) -> void:
+	_player_name.text = trainers[0].trainer.name
+	_opponent_name.text = trainers[1].trainer.name
+
+
+## Update the UI.
+func update(player: TrainerBattleState, opponent: TrainerBattleState) -> void:
+	NodeOperations.delete_children(_player_critters)
+	NodeOperations.delete_children(_opponent_critters)
+	NodeOperations.delete_children(_cards)
 	
-	_populate_critters(_player_critters, teams[0])
-	_populate_critters(_opponent_critters, teams[1])
-	_populate_cards(teams[0])
+	_populate_critters(_player_critters, player)
+	_populate_critters(_opponent_critters, opponent)
+	_populate_cards(player)
 
 
-func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) -> void:
+## Populate the UI with critter cards.
+static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) -> void:
 	for critter: CritterBattleState in team._critters:
+		if !critter.critter.is_alive:
+			continue
+		
 		var scene: PackedScene = load("uid://dj68h3ubpjebi")
 		var critter_card: BattleCritterCard = scene.instantiate()
 		critter_card.initialise(critter)
@@ -31,3 +42,41 @@ func _populate_cards(team: TrainerBattleState) -> void:
 		var card_panel: BattleCard = scene.instantiate()
 		card_panel.initialise(card)
 		_cards.add_child(card_panel)
+
+
+## Make all human player's cards selectable.
+func make_cards_selectable(trainer: TrainerBattleState, critter: CritterBattleState, trainers: Array[TrainerBattleState]) -> void:
+	for card_panel: BattleCard in _cards.get_children():
+		var _i: int = card_panel.gui_input.connect(card_panel.choose.bind(trainer, critter, trainers, self))
+
+
+## Make all given critter targets selectable by the player.
+func make_critter_targets_selectable(trainer: TrainerBattleState, critter: CritterBattleState, card: Card, targets: Array[CritterBattleState], ui: BattleUI) -> void:
+	for critter_card: BattleCritterCard in _player_critters.get_children():
+		for target: CritterBattleState in targets:
+			if target.critter.id == critter_card._critter.critter.id:
+				var _i: int = critter_card.gui_input.connect(critter_card.choose.bind(trainer, critter, card, ui))
+				continue
+	
+	for critter_card: BattleCritterCard in _opponent_critters.get_children():
+		for target: CritterBattleState in targets:
+			if target.critter.id == critter_card._critter.critter.id:
+				var _i: int = critter_card.gui_input.connect(critter_card.choose.bind(trainer, critter, card, ui))
+				continue
+
+
+## Make the human player's cards not selectable.
+func make_cards_unselectable() -> void:
+	for card_panel: BattleCard in _cards.get_children():
+		card_panel.gui_input.disconnect(card_panel.choose)
+
+
+## Make all critters non-selectable.
+func make_critter_targets_unselectable() -> void:
+	for critter_card: BattleCritterCard in _player_critters.get_children():
+		if critter_card.gui_input.is_connected(critter_card.choose):
+			critter_card.gui_input.disconnect(critter_card.choose)
+
+	for critter_card: BattleCritterCard in _opponent_critters.get_children():
+		if critter_card.gui_input.is_connected(critter_card.choose):
+			critter_card.gui_input.disconnect(critter_card.choose)

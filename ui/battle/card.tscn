@@ -17,6 +17,7 @@ _name = NodePath("CardName")
 
 [node name="CardName" type="RichTextLabel" parent="." unique_id=1521352895]
 layout_mode = 2
+mouse_filter = 1
 text = "bleh"
 fit_content = true
 autowrap_mode = 0

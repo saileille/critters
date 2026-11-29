@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="Critter" format=3 uid="uid://nk0nf5iw1j4b"]
+[gd_resource type="Resource" script_class="CritterData" format=3 uid="uid://nk0nf5iw1j4b"]
 
 [ext_resource type="Script" uid="uid://cqd3uuaq0i584" path="res://scripts/resources/critter.gd" id="1_gvacs"]
 
 [resource]
 script = ExtResource("1_gvacs")
-name = "Jooj Critter"
+name = "Jooj CritterData"
 _attack = 50
 defence = 100
 speed = 100
