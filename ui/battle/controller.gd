@@ -68,15 +68,13 @@ func make_critter_targets_selectable(trainer: TrainerBattleState, critter: Critt
 ## Make the human player's cards not selectable.
 func make_cards_unselectable() -> void:
 	for card_panel: BattleCard in _cards.get_children():
-		card_panel.gui_input.disconnect(card_panel.choose)
+		SignalExt.disconnect_if_exists(card_panel.gui_input, card_panel.choose)
 
 
 ## Make all critters non-selectable.
 func make_critter_targets_unselectable() -> void:
 	for critter_card: BattleCritterCard in _player_critters.get_children():
-		if critter_card.gui_input.is_connected(critter_card.choose):
-			critter_card.gui_input.disconnect(critter_card.choose)
+		SignalExt.disconnect_if_exists(critter_card.gui_input, critter_card.choose)
 
 	for critter_card: BattleCritterCard in _opponent_critters.get_children():
-		if critter_card.gui_input.is_connected(critter_card.choose):
-			critter_card.gui_input.disconnect(critter_card.choose)
+		SignalExt.disconnect_if_exists(critter_card.gui_input, critter_card.choose)
