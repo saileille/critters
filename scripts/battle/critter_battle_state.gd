@@ -29,21 +29,3 @@ func _initialise(c: Critter, i: int, t: int) -> void:
 	critter = c
 	_trainer_index = i
 	team = t
-
-
-## Handle a critter's turn.
-func do_turn() -> void:
-	pass
-
-
-func attack_opponent(opponent: CritterBattleState, card: Card) -> void:
-	@warning_ignore("integer_division", "narrowing_conversion")
-	var damage: float = critter.data._get_attack_power(card)
-
-	damage = float(damage) * (100.0 / (100.0 + float(opponent.critter.data.defence)))
-
-	opponent.critter.hp -= damage
-	turn_cooldown += 1
-	print("{0} attacks {1} with {2} damage. {1} has {3} HP left...".format([
-		critter.data.name, opponent.critter.data.name, damage, opponent.critter.hp
-	]))

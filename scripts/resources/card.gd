@@ -18,6 +18,7 @@ var has_target: bool:
 ## Apply the card's effect.
 func apply_effect(critter: CritterBattleState, target: CritterBattleState) -> void:
 	_apply_attack_effect(critter, target)
+	critter.turn_cooldown += 1
 
 
 ## Apply the card's attack effect.

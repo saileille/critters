@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_svhqy")
 _name = "Advanced Attack"
+_attack_modifier = 1.0
 metadata/_custom_type_script = "uid://dsx6sj4besi54"

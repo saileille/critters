@@ -61,6 +61,7 @@ func _initialise(t: Trainer, trainer_index: int, team: int) -> void:
 
 ## Handle the turn of this particular trainer.
 func do_turn(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerBattleState]) -> void:
+	print("{0}'s turn (trainer: {1})".format([critter.critter.data.name, trainer.name]))
 	if trainer.is_human:
 		_choose_card(critter, ui, trainers)
 	else:
@@ -74,13 +75,14 @@ func _choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[Tra
 
 ## Have an AI choose a card during their turn.
 func _ai_choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerBattleState]) -> void:
-	var card: Card = _card_hand.pop_at(randi_range(0, _card_hand.size() - 1))
+	var card: Card = _card_hand.pick_random()
 	assert(card != null)
 	card_chosen.emit(card, critter, trainers, ui)
 
 
 ## Handle what happens after a card is chosen.
 func _after_card_chosen(card: Card, critter: CritterBattleState, trainers: Array[TrainerBattleState], ui: BattleUI) -> void:
+	print("Card {0} chosen".format([card._name]))
 	if !card.has_target:
 		_on_turn_end(null, critter, card, ui)
 		return
@@ -118,7 +120,11 @@ func _ai_choose_target(critter: CritterBattleState, card: Card, targets: Array[C
 
 ## Handle what at a turn's end.
 func _on_turn_end(target: CritterBattleState, critter: CritterBattleState, card: Card, ui: BattleUI) -> void:
+	if target != null:
+		print("{0} chosen as target".format([target.critter.data.name]))
+
 	card.apply_effect(critter, target)
+	_take_card_from_hand(card)
 	ui.make_cards_unselectable()
 	ui.make_critter_targets_unselectable()
 	end_turn.emit()
@@ -135,8 +141,21 @@ func next_round() -> void:
 		cards_drawn += 1
 
 
+## Take a card from draw pile and put it in the trainer's hand.
 func _draw_card() -> void:
 	_card_hand.append(_draw_pile.pop_at(randi_range(0, _draw_pile.size() - 1)))
+
+
+## Take the given card from trainer's hand.
+func _take_card_from_hand(card: Card) -> void:
+	for i: int in range(0, _card_hand.size()):
+		var c: Card = _card_hand[i]
+		if card == c:
+			_card_hand.pop_at(i)
+			return
+	
+	# Make sure the code execution never gets here.
+	assert(false)
 
 
 ## Fully heal the entire team.
