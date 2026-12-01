@@ -3,7 +3,7 @@ class_name CritterBattleState
 var critter: Critter
 
 ## What the trainer's index in [member BattleScene.trainers] is.
-var _trainer_index: int
+var trainer_index: int
 
 ## The amount of time this [CritterData] must wait for the next turn. Cannot go
 ## below 0.
@@ -19,13 +19,13 @@ var is_ready: bool:
 		return turn_cooldown == 0
 
 
-static func create(c: Critter, trainer_index: int, t: int) -> CritterBattleState:
+static func create(c: Critter, t_index: int, t: int) -> CritterBattleState:
 	var battle_state: CritterBattleState = CritterBattleState.new()
-	battle_state._initialise(c, trainer_index, t)
+	battle_state.initialise(c, t_index, t)
 	return battle_state
 
 
-func _initialise(c: Critter, i: int, t: int) -> void:
+func initialise(c: Critter, i: int, t: int) -> void:
 	critter = c
-	_trainer_index = i
+	trainer_index = i
 	team = t

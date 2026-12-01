@@ -1,10 +1,10 @@
 class_name Card
 extends Resource
 
-@export var _name: String
+@export var name: String
 
 ## How this card modifies the damage attacking critter deals.
-@export var _attack_modifier: float = 0.0
+@export var attack_modifier: float = 0.0
 
 ## See if the card accepts a hostile critter as a target.
 var targets_hostile_critter: bool = true
@@ -24,7 +24,7 @@ func apply_effect(critter: CritterBattleState, target: CritterBattleState) -> vo
 ## Apply the card's attack effect.
 func _apply_attack_effect(critter: CritterBattleState, target: CritterBattleState) -> void:
 	@warning_ignore("integer_division", "narrowing_conversion")
-	var damage: float = critter.critter.data._get_attack_power(self)
+	var damage: float = critter.critter.data.get_attack_power(self)
 
 	damage = float(damage) * (100.0 / (100.0 + float(target.critter.data.defence)))
 
@@ -32,6 +32,7 @@ func _apply_attack_effect(critter: CritterBattleState, target: CritterBattleStat
 	print("{0} attacks {1} with {2} damage. {1} has {3} HP left...".format([
 		critter.critter.data.name, target.critter.data.name, damage, target.critter.hp
 	]))
+
 
 ## Get all cards there are.
 static func get_all() -> Array[Card]:

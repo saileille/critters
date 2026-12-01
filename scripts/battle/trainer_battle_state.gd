@@ -14,47 +14,47 @@ signal target_chosen(target: CritterBattleState, critter: CritterBattleState, ca
 signal end_turn
 
 var trainer: Trainer
-var _critters: Array[CritterBattleState]
+var critters: Array[CritterBattleState]
 
-var _team: int
+var team: int
 
-var _card_hand: Array[Card]
-var _draw_pile: Array[Card]
+var card_hand: Array[Card]
+var draw_pile: Array[Card]
 
 ## Get critters that can act right now.
 var available_critters: Array[CritterBattleState]:
 	get:
-		var available: Array[CritterBattleState] = _critters.filter(func(c: CritterBattleState) -> bool:
-			return !_card_hand.is_empty() and c.critter.is_alive and c.is_ready
+		var available: Array[CritterBattleState] = critters.filter(func(c: CritterBattleState) -> bool:
+			return !card_hand.is_empty() and c.critter.is_alive and c.is_ready
 		)
 		return available
 
 ## The critters in party that are alive at the moment.
 var alive_critters: Array[CritterBattleState]:
 	get:
-		var alive: Array[CritterBattleState] = _critters.filter(func(c: CritterBattleState) -> bool:
+		var alive: Array[CritterBattleState] = critters.filter(func(c: CritterBattleState) -> bool:
 			return c.critter.is_alive
 		)
 		return alive
 
 
-static func create(t: Trainer, trainer_index: int, team: int) -> TrainerBattleState:
+static func create(t: Trainer, trainer_index: int, tm: int) -> TrainerBattleState:
 	var battle_state: TrainerBattleState = TrainerBattleState.new()
-	battle_state._initialise(t, trainer_index, team)
+	battle_state.initialise(t, trainer_index, tm)
 	return battle_state
 
 
-func _initialise(t: Trainer, trainer_index: int, team: int) -> void:
+func initialise(t: Trainer, trainer_index: int, tm: int) -> void:
 	trainer = t
-	_team = team
+	team = tm
 
 	var _i: int = card_chosen.connect(_after_card_chosen)
 	_i = target_chosen.connect(_on_turn_end)
 
 	for critter: Critter in t.critters:
-		_critters.append(CritterBattleState.create(critter, trainer_index, team))
+		critters.append(CritterBattleState.create(critter, trainer_index, team))
 
-	_draw_pile = trainer.cards.duplicate()
+	draw_pile = trainer.cards.duplicate()
 	for n: int in range(0, INITIAL_HAND_SIZE):
 		_draw_card()
 
@@ -75,14 +75,14 @@ func _choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[Tra
 
 ## Have an AI choose a card during their turn.
 func _ai_choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerBattleState]) -> void:
-	var card: Card = _card_hand.pick_random()
+	var card: Card = card_hand.pick_random()
 	assert(card != null)
 	card_chosen.emit(card, critter, trainers, ui)
 
 
 ## Handle what happens after a card is chosen.
 func _after_card_chosen(card: Card, critter: CritterBattleState, trainers: Array[TrainerBattleState], ui: BattleUI) -> void:
-	print("Card {0} chosen".format([card._name]))
+	print("Card {0} chosen".format([card.name]))
 	if !card.has_target:
 		_on_turn_end(null, critter, card, ui)
 		return
@@ -101,7 +101,7 @@ func _after_card_chosen(card: Card, critter: CritterBattleState, trainers: Array
 func _get_hostile_targets(trainers: Array[TrainerBattleState]) -> Array[CritterBattleState]:
 	var targets: Array[CritterBattleState] = []
 	for t: TrainerBattleState in trainers:
-		if t._team != _team:
+		if t.team != team:
 			targets.append_array(t.alive_critters)
 
 	return targets
@@ -132,26 +132,26 @@ func _on_turn_end(target: CritterBattleState, critter: CritterBattleState, card:
 
 ## Do stuff for the next round.
 func next_round() -> void:
-	for critter: CritterBattleState in _critters:
+	for critter: CritterBattleState in critters:
 		critter.turn_cooldown -= 1
 
 	var cards_drawn: int = 0
-	while _card_hand.size() < MAX_HAND_SIZE and cards_drawn < NEW_CARDS_PER_TURN:
+	while card_hand.size() < MAX_HAND_SIZE and cards_drawn < NEW_CARDS_PER_TURN:
 		_draw_card()
 		cards_drawn += 1
 
 
 ## Take a card from draw pile and put it in the trainer's hand.
 func _draw_card() -> void:
-	_card_hand.append(_draw_pile.pop_at(randi_range(0, _draw_pile.size() - 1)))
+	card_hand.append(draw_pile.pop_at(randi_range(0, draw_pile.size() - 1)))
 
 
 ## Take the given card from trainer's hand.
 func _take_card_from_hand(card: Card) -> void:
-	for i: int in range(0, _card_hand.size()):
-		var c: Card = _card_hand[i]
+	for i: int in range(0, card_hand.size()):
+		var c: Card = card_hand[i]
 		if card == c:
-			_card_hand.pop_at(i)
+			card_hand.pop_at(i)
 			return
 	
 	# Make sure the code execution never gets here.
@@ -160,5 +160,5 @@ func _take_card_from_hand(card: Card) -> void:
 
 ## Fully heal the entire team.
 func heal_team() -> void:
-	for critter: CritterBattleState in _critters:
+	for critter: CritterBattleState in critters:
 		critter.critter.hp = Constants.INT64_MAX

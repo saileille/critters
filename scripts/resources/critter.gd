@@ -19,5 +19,5 @@ func create_instance() -> Critter:
 	return critter
 
 
-func _get_attack_power(card: Card) -> float:
-	return float(_attack) * card._attack_modifier
+func get_attack_power(card: Card) -> float:
+	return float(_attack) * card.attack_modifier

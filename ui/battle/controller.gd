@@ -26,7 +26,7 @@ func update(player: TrainerBattleState, opponent: TrainerBattleState) -> void:
 
 ## Populate the UI with critter cards.
 static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) -> void:
-	for critter: CritterBattleState in team._critters:
+	for critter: CritterBattleState in team.critters:
 		if !critter.critter.is_alive:
 			continue
 		
@@ -37,7 +37,7 @@ static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) ->
 
 
 func _populate_cards(team: TrainerBattleState) -> void:
-	for card: Card in team._card_hand:
+	for card: Card in team.card_hand:
 		var scene: PackedScene = load("uid://h71k0capt38r")
 		var card_panel: BattleCard = scene.instantiate()
 		card_panel.initialise(card)
@@ -54,13 +54,13 @@ func make_cards_selectable(trainer: TrainerBattleState, critter: CritterBattleSt
 func make_critter_targets_selectable(trainer: TrainerBattleState, critter: CritterBattleState, card: Card, targets: Array[CritterBattleState], ui: BattleUI) -> void:
 	for critter_card: BattleCritterCard in _player_critters.get_children():
 		for target: CritterBattleState in targets:
-			if target.critter.id == critter_card._critter.critter.id:
+			if target.critter.id == critter_card.battle_state.critter.id:
 				var _i: int = critter_card.gui_input.connect(critter_card.choose.bind(trainer, critter, card, ui))
 				continue
 	
 	for critter_card: BattleCritterCard in _opponent_critters.get_children():
 		for target: CritterBattleState in targets:
-			if target.critter.id == critter_card._critter.critter.id:
+			if target.critter.id == critter_card.battle_state.critter.id:
 				var _i: int = critter_card.gui_input.connect(critter_card.choose.bind(trainer, critter, card, ui))
 				continue
 

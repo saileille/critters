@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_15ifm")
-name = "Squig CritterData"
+name = "Squig Critter"
 _attack = 100
 defence = 100
 speed = 100

@@ -15,10 +15,10 @@ var _battle_over: bool:
 		var cards_left: PackedInt32Array = []
 		for team: TrainerBattleState in trainers:
 			if team.trainer.is_alive:
-				if !teams_alive.has(team._team):
-					var _b: bool = teams_alive.append(team._team)
-				if !cards_left.has(team._team) and (!team._card_hand.is_empty() or !team._draw_pile.is_empty()):
-					var _b: bool = cards_left.append(team._team)
+				if !teams_alive.has(team.team):
+					var _b: bool = teams_alive.append(team.team)
+				if !cards_left.has(team.team) and (!team.card_hand.is_empty() or !team.draw_pile.is_empty()):
+					var _b: bool = cards_left.append(team.team)
 
 		return teams_alive.size() == 1 or cards_left.size() == 0
 
@@ -53,7 +53,7 @@ func _next_critter_action() -> void:
 		return
 	
 	var critter: CritterBattleState = _draw_next_acting_critter()
-	var trainer: TrainerBattleState = trainers[critter._trainer_index]
+	var trainer: TrainerBattleState = trainers[critter.trainer_index]
 	trainer.do_turn(critter, ui, trainers)
 
 
@@ -80,7 +80,7 @@ func _end_of_round() -> void:
 
 ## Player's turn.
 #func _let_player_choose_card() -> void:
-	#ui._make_cards_selectable(trainers[PLAYER_INDEX])
+	#ui.make_cards_selectable(trainers[PLAYER_INDEX])
 	#await hidden
 
 
