@@ -1,8 +1,5 @@
 class_name TrainerBattleState
-
-static var INITIAL_HAND_SIZE: int = 5
-static var MAX_HAND_SIZE: int = 5
-static var NEW_CARDS_PER_TURN: int = 1
+## Trainer in a battle.
 
 ## Emitted when the trainer chooses a card.
 signal card_chosen(card: Card, critter: CritterBattleState, trainers: Array[TrainerBattleState], ui: BattleUI)
@@ -13,19 +10,36 @@ signal target_chosen(target: CritterBattleState, critter: CritterBattleState, ca
 ## Emitted when a critter ends its turn.
 signal end_turn
 
+## How many cards the trainer should have at the beginning of a battle.
+const INITIAL_HAND_SIZE: int = 5
+
+## How many cards the trainer can have in hand at most.
+const MAX_HAND_SIZE: int = 5
+
+## How many cards the trainer gets in a turn, provided that the amount of cards in hand does not go above
+## [member MAX_HAND_SIZE].
+const NEW_CARDS_PER_TURN: int = 1
+
+## The trainer data.
 var trainer: Trainer
+
+## The trainer's team of critters.
 var critters: Array[CritterBattleState]
 
+## What team the trainer is part of in the battle.
 var team: int
 
+## What cards the trainer has in hand.
 var card_hand: Array[Card]
+
+## What cards the trainer has in the draw pile.
 var draw_pile: Array[Card]
 
 ## Get critters that can act right now.
 var available_critters: Array[CritterBattleState]:
 	get:
 		var available: Array[CritterBattleState] = critters.filter(func(c: CritterBattleState) -> bool:
-			return !card_hand.is_empty() and c.critter.is_alive and c.is_ready
+			return not card_hand.is_empty() and c.critter.is_alive and c.is_ready
 		)
 		return available
 
@@ -38,12 +52,14 @@ var alive_critters: Array[CritterBattleState]:
 		return alive
 
 
+## Create a new object.
 static func create(t: Trainer, trainer_index: int, tm: int) -> TrainerBattleState:
 	var battle_state: TrainerBattleState = TrainerBattleState.new()
 	battle_state.initialise(t, trainer_index, tm)
 	return battle_state
 
 
+## Initialise the object.
 func initialise(t: Trainer, trainer_index: int, tm: int) -> void:
 	trainer = t
 	team = tm
@@ -68,6 +84,23 @@ func do_turn(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerB
 		_ai_choose_card(critter, ui, trainers)
 
 
+## Do stuff for the next round.
+func next_round() -> void:
+	for critter: CritterBattleState in critters:
+		critter.turn_cooldown -= 1
+
+	var cards_drawn: int = 0
+	while card_hand.size() < MAX_HAND_SIZE and cards_drawn < NEW_CARDS_PER_TURN:
+		_draw_card()
+		cards_drawn += 1
+
+
+## Fully heal the entire team.
+func heal_team() -> void:
+	for critter: CritterBattleState in critters:
+		critter.critter.hp = Constants.INT64_MAX
+
+
 ## Have the human choose a card during their turn.
 func _choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerBattleState]) -> void:
 	ui.make_cards_selectable(self, critter, trainers)
@@ -83,7 +116,7 @@ func _ai_choose_card(critter: CritterBattleState, ui: BattleUI, trainers: Array[
 ## Handle what happens after a card is chosen.
 func _after_card_chosen(card: Card, critter: CritterBattleState, trainers: Array[TrainerBattleState], ui: BattleUI) -> void:
 	print("Card {0} chosen".format([card.name]))
-	if !card.has_target:
+	if not card.has_target:
 		_on_turn_end(null, critter, card, ui)
 		return
 
@@ -130,17 +163,6 @@ func _on_turn_end(target: CritterBattleState, critter: CritterBattleState, card:
 	end_turn.emit()
 
 
-## Do stuff for the next round.
-func next_round() -> void:
-	for critter: CritterBattleState in critters:
-		critter.turn_cooldown -= 1
-
-	var cards_drawn: int = 0
-	while card_hand.size() < MAX_HAND_SIZE and cards_drawn < NEW_CARDS_PER_TURN:
-		_draw_card()
-		cards_drawn += 1
-
-
 ## Take a card from draw pile and put it in the trainer's hand.
 func _draw_card() -> void:
 	card_hand.append(draw_pile.pop_at(randi_range(0, draw_pile.size() - 1)))
@@ -156,9 +178,3 @@ func _take_card_from_hand(card: Card) -> void:
 	
 	# Make sure the code execution never gets here.
 	assert(false)
-
-
-## Fully heal the entire team.
-func heal_team() -> void:
-	for critter: CritterBattleState in critters:
-		critter.critter.hp = Constants.INT64_MAX

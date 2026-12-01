@@ -1,5 +1,6 @@
 class_name BattleUI
 extends CanvasLayer
+## The UI of the battle.
 
 @onready var _player_name: RichTextLabel = %PlayerName
 @onready var _opponent_name: RichTextLabel = %OpponentName
@@ -8,6 +9,19 @@ extends CanvasLayer
 @onready var _cards: HBoxContainer = %Cards
 
 
+## Populate the UI with critter cards.
+static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) -> void:
+	for battle_state: CritterBattleState in team.critters:
+		if not battle_state.critter.is_alive:
+			continue
+		
+		var scene: PackedScene = load("uid://dj68h3ubpjebi")
+		var critter_card: BattleCritterCard = scene.instantiate()
+		critter_card.initialise(battle_state)
+		hbox.add_child(critter_card)
+
+
+## Initialise the object.
 func initialise(trainers: Array[TrainerBattleState]) -> void:
 	_player_name.text = trainers[0].trainer.name
 	_opponent_name.text = trainers[1].trainer.name
@@ -22,26 +36,6 @@ func update(player: TrainerBattleState, opponent: TrainerBattleState) -> void:
 	_populate_critters(_player_critters, player)
 	_populate_critters(_opponent_critters, opponent)
 	_populate_cards(player)
-
-
-## Populate the UI with critter cards.
-static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) -> void:
-	for critter: CritterBattleState in team.critters:
-		if !critter.critter.is_alive:
-			continue
-		
-		var scene: PackedScene = load("uid://dj68h3ubpjebi")
-		var critter_card: BattleCritterCard = scene.instantiate()
-		critter_card.initialise(critter)
-		hbox.add_child(critter_card)
-
-
-func _populate_cards(team: TrainerBattleState) -> void:
-	for card: Card in team.card_hand:
-		var scene: PackedScene = load("uid://h71k0capt38r")
-		var card_panel: BattleCard = scene.instantiate()
-		card_panel.initialise(card)
-		_cards.add_child(card_panel)
 
 
 ## Make all human player's cards selectable.
@@ -78,3 +72,12 @@ func make_critter_targets_unselectable() -> void:
 
 	for critter_card: BattleCritterCard in _opponent_critters.get_children():
 		SignalExt.disconnect_if_exists(critter_card.gui_input, critter_card.choose)
+
+
+## Put the cards in the player's hand in the UI.
+func _populate_cards(team: TrainerBattleState) -> void:
+	for card: Card in team.card_hand:
+		var scene: PackedScene = load("uid://h71k0capt38r")
+		var card_panel: BattleCard = scene.instantiate()
+		card_panel.initialise(card)
+		_cards.add_child(card_panel)

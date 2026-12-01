@@ -1,7 +1,6 @@
 class_name Language
 ## Language helpers.
 
-
 ## Format a [param number] for the language in use.
 static func format_number(number: Variant) -> String:
 	return TranslationServer.format_number(

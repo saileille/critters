@@ -1,9 +1,9 @@
 class_name BattleScene
 extends Node2D
 
-@onready var ui: BattleUI = %UI
-
+## The trainers partaking in the battle.
 @export var _trainers_base: Array[Trainer]
+
 
 ## The different trainers in the battle.
 var trainers: Array[TrainerBattleState]
@@ -15,14 +15,18 @@ var _battle_over: bool:
 		var cards_left: PackedInt32Array = []
 		for team: TrainerBattleState in trainers:
 			if team.trainer.is_alive:
-				if !teams_alive.has(team.team):
+				if not teams_alive.has(team.team):
 					var _b: bool = teams_alive.append(team.team)
-				if !cards_left.has(team.team) and (!team.card_hand.is_empty() or !team.draw_pile.is_empty()):
+				if not cards_left.has(team.team) and (not team.card_hand.is_empty() or not team.draw_pile.is_empty()):
 					var _b: bool = cards_left.append(team.team)
 
 		return teams_alive.size() == 1 or cards_left.size() == 0
 
+## The UI of the battle.
+@onready var ui: BattleUI = %UI
 
+
+## Get the battle ready.
 func _ready() -> void:
 	for i: int in range(0, _trainers_base.size()):
 		var trainer: Trainer = _trainers_base[i]
@@ -37,7 +41,7 @@ func _ready() -> void:
 
 	# Make the human trainer to always be first in the array.
 	trainers.sort_custom(func(a: TrainerBattleState, b: TrainerBattleState) -> bool:
-		return a.trainer.is_human and !b.trainer.is_human
+		return a.trainer.is_human and not b.trainer.is_human
 	)
 
 	ui.initialise(trainers)
@@ -49,7 +53,7 @@ func _next_critter_action() -> void:
 	ui.update(trainers[0], trainers[1])
 	
 	if _battle_over:
-		# TODO: Do something to end the battle.
+		# TODO: Do something at the end of the battle.
 		return
 	
 	var critter: CritterBattleState = _draw_next_acting_critter()
@@ -57,40 +61,11 @@ func _next_critter_action() -> void:
 	trainer.do_turn(critter, ui, trainers)
 
 
-#func _simulate() -> void:
-	#while !_battle_over:
-		#await _simulate_round()
-
-
-#func _simulate_round() -> void:
-	#while _active_critters():
-		#_active_critter = _draw_next_acting_critter()
-		#if _active_critter.team != PLAYER_INDEX:
-			#_simulate_turn()
-		#else:
-			#await _let_player_choose_card()
-
-
-## Do stuff at the end of a round.
+## Do stuff at the end of a round (i.e. when all critters have had their turn).
 func _end_of_round() -> void:
 	for team: TrainerBattleState in trainers:
 		team.next_round()
 	ui.update(trainers[0], trainers[1])
-
-
-## Player's turn.
-#func _let_player_choose_card() -> void:
-	#ui.make_cards_selectable(trainers[PLAYER_INDEX])
-	#await hidden
-
-
-## Simulate a single critter's action.
-#func _simulate_turn() -> void:
-	#var trainer: TrainerBattleState = trainers[_active_critter.team]
-	#var card: Card = trainer.choose_card(_active_critter)
-	#var target: CritterBattleState = trainer.choose_hostile_target(_active_critter, card, _alive_critters())
-#
-	#_active_critter.attack_opponent(target, card)
 
 
 ## Get all critters that can act.

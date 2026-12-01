@@ -2,7 +2,7 @@
 class_name ResourceCrawler
 
 ## The root of the project directory.
-static var entry_point: String = "res://"
+const ENTRY_POINT: String = "res://"
 
 ## All filepaths of resource files, and their types - storing variable.
 static var _resource_files: Dictionary[String, Array] = {}
@@ -15,9 +15,22 @@ static var resource_files: Dictionary[String, Array]:
 		return _resource_files
 
 
+## Get all resources in the project that have the given [param type].
+static func get_all(type: String) -> Array[Resource]:
+	var resources: Array[Resource] = []
+	if not resource_files.has(type):
+		return resources
+
+	var files: Array = resource_files[type]
+	for file: String in files:
+		resources.append(ResourceLoader.load(file))
+
+	return resources
+
+
 ## Get the valid resource files. 
 static func _get_resource_files() -> void:
-	_resource_files = _get_resource_files_in_dir(entry_point)
+	_resource_files = _get_resource_files_in_dir(ENTRY_POINT)
 
 
 ## Get the valid resource files in a specific directory.
@@ -44,19 +57,6 @@ static func _get_resource_files_in_dir(dir: String) -> Dictionary[String, Array]
 				filelist.append(path)
 
 	return files
-
-
-## Get all resources in the project that have the given [param type].
-static func get_all(type: String) -> Array[Resource]:
-	var resources: Array[Resource] = []
-	if !resource_files.has(type):
-		return resources
-
-	var files: Array = resource_files[type]
-	for file: String in files:
-		resources.append(ResourceLoader.load(file))
-
-	return resources
 
 
 ## Check if the file is a resource.

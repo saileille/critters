@@ -1,5 +1,7 @@
 extends Node
+## The ID manager.
 
+## The next ID to be used.
 var next_id: int = Constants.INT64_MIN
 
 ## Generate a new ID.
