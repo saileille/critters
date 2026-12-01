@@ -2,10 +2,19 @@ class_name BattleUI
 extends CanvasLayer
 ## The UI of the battle.
 
+## The UI element for the name of the player trainer.
 @onready var _player_name: RichTextLabel = %PlayerName
+
+## The UI element for the name of the opponent trainer.
 @onready var _opponent_name: RichTextLabel = %OpponentName
+
+## The UI element for player critters.
 @onready var _player_critters: HBoxContainer = %PlayerCritters
+
+## The UI element for opponent critters.
 @onready var _opponent_critters: HBoxContainer = %OpponentCritters
+
+## The UI element for cards in player's hand.
 @onready var _cards: HBoxContainer = %Cards
 
 
@@ -23,8 +32,8 @@ static func _populate_critters(hbox: HBoxContainer, team: TrainerBattleState) ->
 
 ## Initialise the object.
 func initialise(trainers: Array[TrainerBattleState]) -> void:
-	_player_name.text = trainers[0].trainer.name
-	_opponent_name.text = trainers[1].trainer.name
+	_player_name.text = trainers[0].trainer.data.name
+	_opponent_name.text = trainers[1].trainer.data.name
 
 
 ## Update the UI.

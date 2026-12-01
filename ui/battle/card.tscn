@@ -6,11 +6,13 @@
 bg_color = Color(1, 0.43529412, 0, 1)
 
 [node name="Card" type="PanelContainer" unique_id=1915447598 node_paths=PackedStringArray("_name", "_effects")]
+custom_minimum_size = Vector2(10, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_r41v7")
 script = ExtResource("1_dxw5w")
 _name = NodePath("VBoxContainer/Name")
@@ -24,7 +26,6 @@ layout_mode = 2
 mouse_filter = 1
 text = "bleh"
 fit_content = true
-autowrap_mode = 0
 
 [node name="Effects" type="RichTextLabel" parent="VBoxContainer" unique_id=37404841]
 layout_mode = 2

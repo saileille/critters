@@ -77,7 +77,7 @@ func initialise(t: Trainer, trainer_index: int, tm: int) -> void:
 
 ## Handle the turn of this particular trainer.
 func do_turn(critter: CritterBattleState, ui: BattleUI, trainers: Array[TrainerBattleState]) -> void:
-	print("{0}'s turn (trainer: {1})".format([critter.critter.data.name, trainer.name]))
+	print("{0}'s turn (trainer: {1})".format([critter.critter.data.name, trainer.data.name]))
 	if trainer.is_human:
 		_choose_card(critter, ui, trainers)
 	else:

@@ -6,6 +6,7 @@
 bg_color = Color(0, 0.45882353, 0, 1)
 
 [node name="CritterCard" type="PanelContainer" unique_id=411205694 node_paths=PackedStringArray("_critter_name", "_critter_hp")]
+custom_minimum_size = Vector2(10, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

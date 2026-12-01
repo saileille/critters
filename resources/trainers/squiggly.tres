@@ -1,17 +1,11 @@
-[gd_resource type="Resource" script_class="Trainer" format=3 uid="uid://chwbx26itdkjh"]
+[gd_resource type="Resource" script_class="TrainerData" format=3 uid="uid://chwbx26itdkjh"]
 
-[ext_resource type="Script" uid="uid://dpnjfj1v667xf" path="res://scripts/instances/critter.gd" id="1_srxki"]
+[ext_resource type="Script" uid="uid://cqd3uuaq0i584" path="res://scripts/resources/critter.gd" id="1_6dnws"]
 [ext_resource type="Script" uid="uid://cga8d5jylg12j" path="res://scripts/resources/trainer.gd" id="2_6dnws"]
 [ext_resource type="Resource" uid="uid://tnst4482saxm" path="res://resources/critters/squig_critter.tres" id="2_cej5p"]
-
-[sub_resource type="Resource" id="Resource_6dnws"]
-script = ExtResource("1_srxki")
-data = ExtResource("2_cej5p")
-metadata/_custom_type_script = "uid://dpnjfj1v667xf"
 
 [resource]
 script = ExtResource("2_6dnws")
 name = "Squig"
-is_human = true
-critters = Array[ExtResource("1_srxki")]([SubResource("Resource_6dnws")])
+critters = Array[ExtResource("1_6dnws")]([ExtResource("2_cej5p")])
 metadata/_custom_type_script = "uid://cga8d5jylg12j"

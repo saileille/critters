@@ -17,9 +17,9 @@ var has_target: bool:
 		return targets_hostile_critter
 
 
-## Get all cards there are.
+## Get all cards in the game.
 static func get_all() -> Array[Card]:
-	var cards: Array[Card]
+	var cards: Array[Card] = []
 	for card: Card in ResourceCrawler.get_all("Card"):
 		cards.append(card)
 	return cards

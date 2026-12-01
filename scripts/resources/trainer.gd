@@ -1,22 +1,24 @@
-class_name Trainer
+class_name TrainerData
 extends Resource
+## Data about this specific trainer.
 
 ## The name of the trainer.
 @export var name: String
 
-## Whether this trainer is a human or not.
-@export var is_human: bool
-
 ## The critters in this trainer's team.
-@export var critters: Array[Critter]
+@export var critters: Array[CritterData]
 
-## The cards this trainer has.
-var cards: Array[Card]
 
-## Whether this trainer is 'alive' (i.e. can continue battle) or not.
-var is_alive: bool:
-	get:
-		for critter: Critter in critters:
-			if critter.is_alive:
-				return true
-		return false
+## Get all trainers in the game.
+static func get_all() -> Array[TrainerData]:
+	var trainers: Array[TrainerData] = []
+	for t: TrainerData in ResourceCrawler.get_all("TrainerData"):
+		trainers.append(t)
+	return trainers
+
+
+## Create an instance of [Trainer] from this data.
+func create_instance() -> Trainer:
+	var trainer: Trainer = Trainer.new()
+	trainer.initialise(self)
+	return trainer
