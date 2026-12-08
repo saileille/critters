@@ -20,6 +20,6 @@ offset_right = 4.0
 offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Start battle"
+text = "start battle"
 
 [connection signal="pressed" from="UI/Button" to="." method="_start_battle"]
