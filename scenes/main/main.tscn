@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://vvhys1x373ij"]
+
+[ext_resource type="Script" uid="uid://cjdcnouhccv7w" path="res://scenes/main/main.gd" id="1_hyk8p"]
+
+[node name="Main" type="Node2D" unique_id=1533369963]
+script = ExtResource("1_hyk8p")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2032786182]
+unique_name_in_owner = true
+
+[node name="Button" type="Button" parent="UI" unique_id=1400771529]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start battle"
+
+[connection signal="pressed" from="UI/Button" to="." method="_start_battle"]

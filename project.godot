@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Critters"
-run/main_scene="uid://crp3ncflvhpeb"
+run/main_scene="uid://vvhys1x373ij"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

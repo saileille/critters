@@ -24,21 +24,9 @@ var _battle_over: bool:
 
 
 ## Get the battle ready.
-func _ready() -> void:
-	var trainer_data: Array[TrainerData] = TrainerData.get_all()
-	var _i: int = trainer_data.resize(2)
-
-	for i: int in range(0, trainer_data.size()):
-		var trainer: Trainer = trainer_data[i].create_instance()
-		trainer.is_human = i == 0
-		
-		var cards: Array[Card] = Card.get_all()
-		for n: int in range(0, 40):
-			trainer.cards.append(cards.pick_random())
-		
-		var battle_state: TrainerBattleState = TrainerBattleState.create(trainer, i, i)
-		_i = battle_state.end_turn.connect(_next_critter_action)
-		trainers.append(battle_state)
+func initialise() -> void:
+	for battle_state: TrainerBattleState in trainers:
+		var _i: int = battle_state.end_turn.connect(_next_critter_action)
 
 	# Make the human trainer to always be first in the array.
 	trainers.sort_custom(func(a: TrainerBattleState, b: TrainerBattleState) -> bool:
