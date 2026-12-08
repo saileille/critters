@@ -1,14 +1,14 @@
-## Find and return custom resources in the project, wherever they may be.
 class_name ResourceCrawler
+## Find and return custom resources in the project, wherever they may be.
 
 ## The root of the project directory.
 const ENTRY_POINT: String = "res://"
 
 ## All filepaths of resource files, and their types - storing variable.
-static var _resource_files: Dictionary[String, Array] = {}
+static var _resource_files: Dictionary[String, PackedStringArray] = {}
 
 ## All filepaths of resource files, and their types - getter variable.
-static var resource_files: Dictionary[String, Array]:
+static var resource_files: Dictionary[String, PackedStringArray]:
 	get:
 		if _resource_files.is_empty():
 			_get_resource_files()
@@ -21,7 +21,7 @@ static func get_all(type: String) -> Array[Resource]:
 	if not resource_files.has(type):
 		return resources
 
-	var files: Array = resource_files[type]
+	var files: PackedStringArray = resource_files[type]
 	for file: String in files:
 		resources.append(ResourceLoader.load(file))
 
@@ -34,14 +34,14 @@ static func _get_resource_files() -> void:
 
 
 ## Get the valid resource files in a specific directory.
-static func _get_resource_files_in_dir(dir: String) -> Dictionary[String, Array]:
-	var files: Dictionary[String, Array] = {}
+static func _get_resource_files_in_dir(dir: String) -> Dictionary[String, PackedStringArray]:
+	var files: Dictionary[String, PackedStringArray] = {}
 	for child: String in ResourceLoader.list_directory(dir):
 		# Handle directories.
 		if child.ends_with("/"):
-			var dir_files: Dictionary[String, Array] = _get_resource_files_in_dir(dir + child)
+			var dir_files: Dictionary[String, PackedStringArray] = _get_resource_files_in_dir(dir + child)
 			for type: String in dir_files:
-				var filelist: Array = files.get_or_add(type, [])
+				var filelist: PackedStringArray = files.get_or_add(type, [])
 				filelist.append_array(dir_files[type])
 
 		# Handle files.
@@ -52,9 +52,9 @@ static func _get_resource_files_in_dir(dir: String) -> Dictionary[String, Array]
 				var script: Script = resource.get_script()
 				if script == null or script.get_global_name() == "":
 					continue
-				
-				var filelist: Array = files.get_or_add(script.get_global_name(), [])
-				filelist.append(path)
+
+				var filelist: PackedStringArray = files.get_or_add(script.get_global_name(), [])
+				var _b: bool = filelist.append(path)
 
 	return files
 
