@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 IdManager="*uid://dqx8ixpc16ev3"
+SceneManager="*uid://2bdq4f3apkwr"
 
 [debug]
 

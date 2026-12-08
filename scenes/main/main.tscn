@@ -6,20 +6,25 @@
 script = ExtResource("1_hyk8p")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2032786182]
-unique_name_in_owner = true
 
-[node name="Button" type="Button" parent="UI" unique_id=1400771529]
-anchors_preset = 8
+[node name="StartBattle" type="Button" parent="UI" unique_id=1400771529]
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+anchor_bottom = 1.0
+offset_left = -47.5
+offset_top = -31.0
+offset_right = 47.5
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 text = "start battle"
 
-[connection signal="pressed" from="UI/Button" to="." method="_start_battle"]
+[node name="PlayerCritters" type="HBoxContainer" parent="UI" unique_id=1601545204]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[connection signal="pressed" from="UI/StartBattle" to="." method="_start_battle"]

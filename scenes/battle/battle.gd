@@ -28,13 +28,14 @@ func initialise() -> void:
 	for battle_state: TrainerBattleState in trainers:
 		var _i: int = battle_state.end_turn.connect(_next_critter_action)
 
-	# Make the human trainer to always be first in the array.
-	trainers.sort_custom(func(a: TrainerBattleState, b: TrainerBattleState) -> bool:
-		return a.trainer.is_human and not b.trainer.is_human
-	)
-
 	ui.initialise(trainers)
 	_next_critter_action()
+
+
+func _on_battle_over() -> void:
+	get_tree().root.add_child(SceneManager.main)
+	get_tree().root.remove_child(self)
+	SceneManager.main.update(trainers)
 
 
 ## Do the action of the next critter.
@@ -42,7 +43,7 @@ func _next_critter_action() -> void:
 	ui.update(trainers[0], trainers[1])
 	
 	if _battle_over:
-		# TODO: Do something at the end of the battle.
+		_on_battle_over()
 		return
 	
 	var critter: CritterBattleState = _draw_next_acting_critter()
