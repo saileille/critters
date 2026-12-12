@@ -21,7 +21,7 @@ static var DEFAULT_SPRITE: Texture2D = preload("uid://cuirshtlt8tfc")
 @export_range(1, 10, 1, "or_greater") var speed: int = 1
 
 ## How many hit points the critter can have at most.
-var max_hp: int = 101
+@export_range(1, 500, 1, "or_greater") var max_hp: int = 100
 
 
 ## Create an instance of [Critter] from this data.

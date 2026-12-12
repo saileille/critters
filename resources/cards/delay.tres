@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://0c75vqv2tebe"]
+
+[ext_resource type="Script" uid="uid://dsx6sj4besi54" path="res://scripts/resources/card.gd" id="1_mnn7s"]
+
+[resource]
+script = ExtResource("1_mnn7s")
+name = "Delay"
+skip_turns = 1
+metadata/_custom_type_script = "uid://dsx6sj4besi54"

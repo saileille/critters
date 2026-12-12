@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://wafnmxgpverj"]
+
+[ext_resource type="Script" uid="uid://dsx6sj4besi54" path="res://scripts/resources/card.gd" id="1_g4qe1"]
+
+[resource]
+script = ExtResource("1_g4qe1")
+name = "Heal"
+heal_hp_share = 0.25
+metadata/_custom_type_script = "uid://dsx6sj4besi54"

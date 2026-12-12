@@ -123,6 +123,8 @@ func _after_card_chosen(card: Card, critter: CritterBattleState, trainers: Array
 	var valid_targets: Array[CritterBattleState] = []
 	if card.targets_hostile_critter:
 		valid_targets.append_array(_get_hostile_targets(trainers))
+	if card.targets_friendly_critter:
+		valid_targets.append_array(_get_friendly_targets(trainers))
 
 	if trainer.is_human:
 		_choose_target(critter, card, valid_targets, ui)
@@ -140,8 +142,21 @@ func _get_hostile_targets(trainers: Array[TrainerBattleState]) -> Array[CritterB
 	return targets
 
 
+## Get all critters that are friendly to this team.
+func _get_friendly_targets(trainers: Array[TrainerBattleState]) -> Array[CritterBattleState]:
+	var targets: Array[CritterBattleState] = []
+	for t: TrainerBattleState in trainers:
+		if t.team == team:
+			targets.append_array(t.alive_critters)
+
+	return targets
+
+
 ## Have the human choose a target.
 func _choose_target(critter: CritterBattleState, card: Card, targets: Array[CritterBattleState], ui: BattleUI) -> void:
+	# Unselecting in case the player changes their mind and chooses another
+	# card.
+	ui.make_critter_targets_unselectable()
 	ui.make_critter_targets_selectable(self, critter, card, targets, ui)
 
 

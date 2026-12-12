@@ -8,4 +8,5 @@ name = "Squig Critter"
 _attack = 100
 defence = 100
 speed = 100
+max_hp = 101
 metadata/_custom_type_script = "uid://cqd3uuaq0i584"
